@@ -1,94 +1,322 @@
-# 🫀 Predicting Cardiovascular Disease Risk Using Multiple Supervised Machine Learning Models
+# 🫀 Hybrid Stacking Ensemble Model for Cardiovascular Disease Risk Prediction
 
 ## 📌 Project Overview
-Cardiovascular diseases (CVDs) are one of the leading causes of death worldwide.  
-This project leverages **patient health data** to build and compare multiple **supervised machine learning models** to predict the risk of cardiovascular disease.
 
-The goal is to:
-- Identify the **most effective model** for reliable and interpretable CVD risk prediction.
-- Explore **optimization techniques** such as **Genetic Algorithms (GA)** for enhanced performance and feature selection.
-- Compare the impact of **SMOTE** and **ADASYN** methods for addressing class imbalance in the dataset.
+Cardiovascular disease (CVD) is one of the leading causes of mortality worldwide, making early risk identification important for preventive healthcare and clinical decision-making.
+
+This project presents a **hybrid stacked ensemble model, LNRF**, for predicting cardiovascular disease risk using supervised machine learning. Instead of relying on a single classifier, the proposed approach combines multiple models and optimization techniques to improve predictive performance, reduce overfitting, and maintain interpretability.
+
+The final approach integrates:
+
+* **Recursive Feature Elimination with Cross-Validation (RFECV)** for feature selection
+* **SMOTE** for handling class imbalance
+* **Logistic Regression, Naive Bayes, and Random Forest** as base learners
+* **Logistic Regression** as the meta-learner
+* **Genetic Algorithm-based weighted averaging**
+* **Threshold tuning using Youden's J statistic**
+* **SHAP-based analysis** for model interpretability
+
+The proposed LNRF model achieved **92% accuracy** and **97.1% recall**, outperforming the conventional machine learning models evaluated in the study.
+
+---
+
+## 🎯 Objective
+
+The objective of this project is to develop a reliable machine learning pipeline for cardiovascular disease prediction by:
+
+* Comparing multiple supervised machine learning models
+* Selecting relevant features using **RFECV**
+* Addressing class imbalance using **SMOTE**
+* Combining complementary classifiers through a **stacked ensemble**
+* Optimizing model contributions using a **Genetic Algorithm**
+* Improving the classification decision using **threshold tuning**
+* Increasing transparency through **SHAP-based feature interpretation**
 
 ---
 
 ## 📊 Dataset
-**Source:** [UCI Heart Disease Dataset](https://archive.ics.uci.edu/ml/datasets/heart+Disease)
 
-**Features include:**
-- Age  
-- Sex  
-- Chest Pain Type  
-- Resting Blood Pressure  
-- Serum Cholesterol  
-- Fasting Blood Sugar  
-- Resting ECG Results  
-- Maximum Heart Rate Achieved  
-- Exercise-Induced Angina  
-- ST Depression (Oldpeak)  
-- Slope of Peak Exercise ST Segment  
-- Number of Major Vessels (colored by fluoroscopy)
+**Dataset:** Cleveland Heart Disease Dataset
+**Source:** UCI Machine Learning Repository / Cleveland Clinic Foundation
 
-**Target Variable:**
-- `1` → Presence of cardiovascular disease  
-- `0` → Absence of cardiovascular disease
+The dataset contains **303 patient records and 16 attributes**.
+
+After preprocessing and feature preparation, the project uses clinical and diagnostic attributes related to cardiovascular health.
+
+### Example Features
+
+* Age
+* Sex
+* Chest Pain Type (`cp`)
+* Resting Blood Pressure (`trestbps`)
+* Serum Cholesterol (`chol`)
+* Fasting Blood Sugar (`fbs`)
+* Resting ECG Results (`restecg`)
+* Maximum Heart Rate Achieved (`thalach`)
+* Exercise-Induced Angina (`exang`)
+* ST Depression (`oldpeak`)
+* Slope of Peak Exercise ST Segment (`slope`)
+* Number of Major Vessels (`ca`)
+* Thalassemia-related attribute (`thal`)
+
+### Target
+
+* `0` → Absence of cardiovascular disease
+* `1` → Presence of cardiovascular disease
 
 ---
 
 ## ⚙️ Methodology
 
-### 🧹 Data Preprocessing
-- Handling **missing values**
-- **Encoding** categorical variables
-- **Scaling** numerical features
-- **Outlier detection** to improve data quality
+### 1️⃣ Data Preprocessing
 
-### ⚖️ Class Balancing
-To handle class imbalance, we implemented and **compared**:
-- **SMOTE (Synthetic Minority Over-sampling Technique)**
-- **ADASYN (Adaptive Synthetic Sampling)**
+The dataset was prepared for machine learning through:
 
-Both methods were evaluated separately to understand their effects on model performance and data balance.
-
-### 🧬 Optimization
-We are currently **integrating optimization techniques** such as **Genetic Algorithms (GA)** to:
-- Enhance hyperparameter tuning
-- Improve model accuracy and generalization
-- Optimize feature selection
-
-### 🤖 Model Training & Evaluation
-A wide range of **supervised machine learning models** were trained and compared to predict cardiovascular disease risk.
+* Handling missing values
+* Label encoding categorical attributes
+* Normalizing numerical features
+* Detecting and capping outliers based on clinical ranges
+* Splitting the dataset into training and testing subsets using a **3:1 ratio**
 
 ---
 
-## 🤖 Models Used
-- Logistic Regression  
-- Support Vector Machine (SVM)  
-- K-Nearest Neighbors (KNN)  
-- Naïve Bayes  
-- Decision Tree Classifier  
-- Random Forest   
-- XGBoost  
-- LightGBM
+### 2️⃣ Feature Selection using RFECV
+
+To reduce unnecessary features and improve generalization, **Recursive Feature Elimination with Cross-Validation (RFECV)** was used.
+
+RFECV recursively removes less important features while evaluating model performance through cross-validation.
+
+The process selected **10 important features out of 13**, excluding:
+
+* `age`
+* `fbs`
+* `restecg`
+
+This helped improve model efficiency, reduce overfitting, and maintain interpretability.
 
 ---
 
-## 📈 Evaluation Metrics
-Each model was evaluated using the following performance metrics:
-- **Accuracy**
-- **Precision**
-- **Recall**
-- *(Additional metrics such as F1-Score and AUC-ROC may also be included in detailed analysis)*
+### 3️⃣ Handling Class Imbalance using SMOTE
+
+The dataset contained a slight imbalance between the two target classes.
+
+To address this, **SMOTE (Synthetic Minority Over-sampling Technique)** was applied to generate synthetic examples for the minority class.
+
+This helped create a more balanced training distribution without simply duplicating existing records.
 
 ---
 
-## 🔍 Key Insights
-- Comparative study of **SMOTE vs ADASYN** revealed performance trade-offs in different models.  
-- **Ensemble methods** (Random Forest, XGBoost, LightGBM) generally showed strong predictive ability.  
-- **Optimization through Genetic Algorithms** is being explored to further improve model selection and reduce overfitting.
+## 🤖 Models Evaluated
+
+The proposed approach was compared with several supervised machine learning models:
+
+* Logistic Regression
+* Support Vector Machine (SVM)
+* K-Nearest Neighbors (KNN)
+* Naive Bayes
+* Decision Tree
+* Random Forest
+* XGBoost
+* LightGBM
 
 ---
 
-## 🧠 Future Work
-- Integrate **feature importance analysis** and interpretability tools (e.g., SHAP, LIME).  
-- Extend the model to support **real-time predictions** via an API or web interface.  
-- Deploy optimized models for **clinical decision support** applications.
+# 🧠 Proposed LNRF Stacked Ensemble Model
+
+The final model is a **hybrid stacked ensemble called LNRF**.
+
+### Base Learners
+
+The first layer consists of:
+
+* **Logistic Regression**
+* **Naive Bayes**
+* **Random Forest**
+
+Each model independently learns different patterns from the dataset.
+
+### Meta-Learner
+
+The predictions generated by the base models are passed to:
+
+* **Logistic Regression**
+
+which acts as the **meta-classifier** and generates the final prediction.
+
+To reduce data leakage, **out-of-fold predictions** generated during cross-validation were used as inputs to the meta-model.
+
+---
+
+## 🧬 Genetic Algorithm-Based Optimization
+
+A **Genetic Algorithm (GA)** was used to optimize the contribution of the base models.
+
+The optimized weights obtained were:
+
+```text
+Logistic Regression → 0.7937
+Naive Bayes         → 0.1744
+Random Forest       → 0.0319
+```
+
+These optimized weighted probabilities were incorporated into the final stacking approach.
+
+---
+
+## 🎯 Threshold Tuning
+
+Instead of using the default classification threshold of `0.5`, the final model was optimized using **Youden's J statistic**.
+
+The optimized threshold was:
+
+```text
+0.365
+```
+
+Predictions with a probability greater than or equal to `0.365` were classified as positive.
+
+This threshold was selected to achieve a better balance between **recall and specificity**, which is particularly important in medical prediction.
+
+---
+
+## 📈 Model Evaluation
+
+The models were evaluated using:
+
+* Accuracy
+* Precision
+* Recall
+* F1 Score
+* Specificity
+* ROC-AUC
+
+### Results
+
+| Model                   |  Accuracy |  F1 Score |    Recall | Precision |   ROC-AUC |
+| ----------------------- | --------: | --------: | --------: | --------: | --------: |
+| Decision Tree           |     72.0% |     66.7% |     60.0% |     75.0% |     69.2% |
+| Random Forest           |     86.7% |     85.3% |     82.9% |     87.9% |     93.4% |
+| XGBoost                 |     82.7% |     81.2% |     80.0% |     82.4% |     89.8% |
+| Logistic Regression     |     89.3% |     88.2% |     85.7% |     90.9% |     95.3% |
+| SVM                     |     88.0% |     86.6% |     82.9% |     90.6% |     94.9% |
+| Naive Bayes             |     88.0% |     87.0% |     85.7% |     88.2% |     93.1% |
+| LightGBM                |     82.7% |     81.2% |     80.0% |     82.4% |     91.5% |
+| KNN                     |     86.7% |     85.3% |     82.9% |     87.9% |     93.4% |
+| **Proposed LNRF Model** | **92.0%** | **91.9%** | **97.1%** | **87.2%** | **95.1%** |
+
+The proposed model achieved the highest overall accuracy and recall among the evaluated approaches.
+
+---
+
+## 🔍 Model Interpretability
+
+To understand the factors influencing the model's predictions, **SHAP (SHapley Additive exPlanations)** was used.
+
+The analysis identified features such as:
+
+* Number of major vessels (`ca`)
+* Sex
+* Chest pain category (`cp`)
+* Thal
+* Slope
+* ST depression (`oldpeak`)
+
+as important contributors to the model's predictions.
+
+This improves the transparency and interpretability of the proposed machine learning system.
+
+---
+
+## 🏗️ Project Workflow
+
+```text
+Cleveland Heart Disease Dataset
+            ↓
+      Data Preprocessing
+            ↓
+   RFECV Feature Selection
+            ↓
+      SMOTE Balancing
+            ↓
+     Train Base Models
+   ┌────────┼─────────┐
+   ↓        ↓         ↓
+  LR       NB        RF
+   └────────┼─────────┘
+            ↓
+ Out-of-Fold Predictions
+            ↓
+ Genetic Algorithm Weighting
+            ↓
+ Logistic Regression Meta-Learner
+            ↓
+    Threshold Optimization
+            ↓
+      Final Prediction
+            ↓
+ SHAP-Based Interpretation
+```
+
+---
+
+## 🔬 Research Contribution
+
+This project was developed as a research study and proposes a hybrid stacking approach that combines:
+
+* Feature selection through RFECV
+* Class balancing through SMOTE
+* Diverse base learners
+* Out-of-fold stacking
+* Genetic Algorithm-based weighted optimization
+* Threshold tuning
+* Model interpretability through SHAP
+
+The final LNRF model achieved **92% accuracy**, demonstrating improved predictive performance compared with the individual conventional models evaluated in the study.
+
+---
+
+## 🚀 Future Scope
+
+Potential future improvements include:
+
+* Validation on larger and more diverse datasets
+* External clinical validation
+* Integration with real-time prediction systems
+* Development of a web or API-based interface
+* Exploration of deep learning-based ensemble approaches
+* Further improvements in model interpretability
+* Continuous evaluation across different patient populations
+
+---
+
+## ⚠️ Disclaimer
+
+This project is intended for **research and educational purposes**. The model should not be used as an autonomous medical diagnostic system or as a replacement for professional medical advice.
+
+Further clinical validation, testing on larger and more diverse populations, and appropriate regulatory evaluation would be required before real-world medical deployment.
+
+---
+
+## 📚 Research Paper
+
+This project is based on the research work:
+
+**Hybrid Stacking Ensemble Model for Cardiovascular Disease Risk Prediction**
+
+The study evaluates multiple machine learning approaches and proposes the **LNRF stacked ensemble model**, combining Logistic Regression, Naive Bayes, and Random Forest with optimization and interpretability techniques.
+
+---
+
+## 🛠️ Technologies Used
+
+* Python
+* Scikit-learn
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* XGBoost
+* LightGBM
+* Imbalanced-learn
+* SHAP
+* Genetic Algorithm-based optimization
